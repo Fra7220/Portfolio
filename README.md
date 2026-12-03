@@ -9,4 +9,4 @@ Francis Chantulo's biomedical engineering portfolio is served at [francis-chantu
 
 The optional Sites packaging workflow uses `npm run build:sites` and `npm run test:sites`. It requires `.openai/hosting.json` from the Sites hosting setup.
 
-The homepage includes a decorative Three.js scene and a static image fallback. The Google Search Console ownership verification file in `public` must remain in the deployment to preserve verification.
+The homepage includes a decorative Three.js scene and an SVG fallback. The Google Search Console ownership verification file in `public` must remain in the deployment to preserve verification.
