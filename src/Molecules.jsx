@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-// Decorative, abstract molecular structure; not a model of a specific drug.
 export function Molecules() {
   const mount = useRef(null);
   const [ready, setReady] = useState(false);
@@ -12,7 +11,7 @@ export function Molecules() {
     try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' }); }
     catch { return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x001020, 0);
+    renderer.setClearColor(0x302520, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.95;
     host.appendChild(renderer.domElement);
@@ -24,17 +23,15 @@ export function Molecules() {
     const environment = pmrem.fromScene(room, 0.04);
     scene.environment = environment.texture;
     room.dispose(); pmrem.dispose();
-    scene.add(new THREE.AmbientLight(0xc8e5ff, 1.1));
-    const lime = new THREE.PointLight(0xc9ed70, 28, 20); lime.position.set(3, 4, 4); scene.add(lime);
-    const blue = new THREE.PointLight(0x91cce8, 30, 20); blue.position.set(-3, -2, 3); scene.add(blue);
+    scene.add(new THREE.AmbientLight(0xd2e0e0, 1.1));
+    const gold = new THREE.PointLight(0xd4b25c, 28, 20); gold.position.set(3, 4, 4); scene.add(gold);
+    const pink = new THREE.PointLight(0xf5cee0, 30, 20); pink.position.set(-3, -2, 3); scene.add(pink);
     const group = new THREE.Group(); scene.add(group);
-    // An abstract fused-ring ball-and-stick sculpture, with consistent atomic
-    // proportions and parallel bonds. Decorative, not a specific compound.
     const sphere = new THREE.SphereGeometry(1, 48, 32);
     const cylinder = new THREE.CylinderGeometry(0.044, 0.044, 1, 20);
-    const glass = new THREE.MeshPhysicalMaterial({ color: 0x87b5bd, metalness: 0.2, roughness: 0.13, transmission: 0.48, thickness: 0.65, ior: 1.46, clearcoat: 1, envMapIntensity: 1.65 });
-    const accent = new THREE.MeshPhysicalMaterial({ color: 0xb4d966, metalness: 0.28, roughness: 0.15, transmission: 0.25, thickness: 0.65, clearcoat: 1, envMapIntensity: 1.6 });
-    const bondMaterial = new THREE.MeshPhysicalMaterial({color: 0x97b7c1, metalness: 0.8, roughness: 0.21, clearcoat: 0.65});
+    const glass = new THREE.MeshPhysicalMaterial({ color: 0xd2e0e0, metalness: 0.2, roughness: 0.13, transmission: 0.48, thickness: 0.65, ior: 1.46, clearcoat: 1, envMapIntensity: 1.65 });
+    const accent = new THREE.MeshPhysicalMaterial({ color: 0xd4b25c, metalness: 0.28, roughness: 0.15, transmission: 0.25, thickness: 0.65, clearcoat: 1, envMapIntensity: 1.6 });
+    const bondMaterial = new THREE.MeshPhysicalMaterial({color: 0xf5cee0, metalness: 0.8, roughness: 0.21, clearcoat: 0.65});
     const points = [
       [-1.32,1.48,0.12],[-0.12,2.17,0.12],[1.08,1.48,0.12],
       [1.08,0.10,0.12],[-0.12,-0.59,0.12],[-1.32,0.10,0.12],
@@ -66,7 +63,6 @@ export function Molecules() {
         group.add(bond);
       });
     });
-    // Center and angle the sculpture so its three-dimensional form reads clearly.
     const center = new THREE.Box3().setFromObject(group).getCenter(new THREE.Vector3());
     group.children.forEach(child => child.position.sub(center));
     group.scale.setScalar(0.85);

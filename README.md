@@ -1,6 +1,6 @@
-# Ben Msumba portfolio
+# Francis Chantulo portfolio
 
-The portfolio is served at [benmsumba.me](https://benmsumba.me/) through Vercel.
+Francis Chantulo's biomedical engineering portfolio is served at [francis-chantulo.vercel.app](https://francis-chantulo.vercel.app/) through Vercel.
 
 - `npm ci` installs the locked dependencies.
 - `npm run dev` starts Vite for local development.

@@ -5,8 +5,8 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.benmsumba.me" }],
-      "destination": "https://benmsumba.me/:path*",
+      "has": [{ "type": "host", "value": "www.francis-chantulo.vercel.app" }],
+      "destination": "https://francis-chantulo.vercel.app/:path*",
       "permanent": true
     }
   ],
